@@ -17,9 +17,6 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      matrix:
-        node: [22, 26]
     steps:
       - uses: actions/checkout@v7
 
@@ -27,7 +24,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
+          node-version-file: .nvmrc
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
