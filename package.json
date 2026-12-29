@@ -1,0 +1,55 @@
+{
+  "name": "stagegate",
+  "version": "0.1.0",
+  "description": "A quality gate in stages: one line per step on the screen, the details in log files.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sejdii/stagegate.git"
+  },
+  "keywords": [
+    "quality-gate",
+    "task-runner",
+    "ci",
+    "ai-agents"
+  ],
+  "bin": {
+    "gate": "dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
+    "gate": "node src/bin.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "secretlint": "secretlint --secretlintrc .secretlintrc.json \"**/*\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage",
+    "smoke": "node dist/bin.js --version",
+    "prepublishOnly": "pnpm run gate"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "secretlint": "^15.5.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
