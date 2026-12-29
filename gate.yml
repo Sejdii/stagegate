@@ -1,0 +1,16 @@
+stages:
+  - name: static checks
+    steps:
+      - { name: secretlint, run: pnpm run secretlint }
+      - { name: prettier, run: pnpm run format:check }
+      - { name: eslint, run: pnpm run lint }
+      - { name: typecheck, run: pnpm run typecheck }
+  - name: unit tests
+    steps:
+      - { name: unit tests, run: pnpm run test }
+  - name: build
+    steps:
+      - { name: build, run: pnpm run build }
+  - name: smoke
+    steps:
+      - { name: built command, run: pnpm run smoke }
